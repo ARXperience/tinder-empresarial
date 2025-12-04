@@ -1,0 +1,158 @@
+/* =========================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================= */
+:root {
+    /* Colores Institucionales Poli */
+    --poli-blue: #002f5f;
+    --poli-blue-hover: #001f40;
+    --poli-orange: #f47920;
+    --poli-orange-hover: #d6600c;
+    
+    /* Colores de Fondo y Texto */
+    --bg-light: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    
+    /* Sombras Suaves */
+    --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   2. CLASES DE UTILIDAD (COLORES)
+   ========================================= */
+.text-poli-blue { color: var(--poli-blue); }
+.bg-poli-blue { background-color: var(--poli-blue); }
+.text-poli-orange { color: var(--poli-orange); }
+.bg-poli-orange { background-color: var(--poli-orange); }
+
+/* Botones personalizados */
+.btn-primary {
+    background-color: var(--poli-orange);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    background-color: var(--poli-orange-hover);
+}
+
+.btn-secondary {
+    background-color: var(--poli-blue);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.btn-secondary:hover {
+    background-color: var(--poli-blue-hover);
+}
+
+/* =========================================
+   3. ANIMACIONES (EFECTO TINDER)
+   ========================================= */
+
+/* Animación de entrada suave */
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Swipe a la DERECHA (Like/Aplicar) */
+.swipe-right {
+    animation: swipeRightAnim 0.6s ease-out forwards;
+}
+
+@keyframes swipeRightAnim {
+    0% { transform: translateX(0) rotate(0); opacity: 1; }
+    100% { transform: translateX(150%) rotate(20deg); opacity: 0; }
+}
+
+/* Swipe a la IZQUIERDA (Dislike/Descartar) */
+.swipe-left {
+    animation: swipeLeftAnim 0.6s ease-out forwards;
+}
+
+@keyframes swipeLeftAnim {
+    0% { transform: translateX(0) rotate(0); opacity: 1; }
+    100% { transform: translateX(-150%) rotate(-20deg); opacity: 0; }
+}
+
+/* =========================================
+   4. COMPONENTES DE UI
+   ========================================= */
+
+/* Tarjetas */
+.card {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+/* Inputs y Selects */
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--poli-blue);
+    box-shadow: 0 0 0 3px rgba(0, 47, 95, 0.1);
+}
+
+/* =========================================
+   5. GESTIÓN DE VISTAS (SPA)
+   ========================================= */
+/* Por defecto ocultamos todas las secciones */
+.view-section {
+    display: none;
+    min-height: 100vh;
+}
+
+/* Clase para mostrar la sección activa */
+.view-section.active {
+    display: flex; /* Flex para permitir layouts de columna */
+    flex-direction: column;
+}

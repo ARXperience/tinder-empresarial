@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Mundo Laboral Poli - Conectando Talento</title>
+    
+    <!-- 1. LIBRERÍAS EXTERNAS (No necesitas descargar nada) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Configuración rápida de Tailwind para colores del Poli -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        poli: { 
+                            blue: '#002f5f',   // Azul Institucional
+                            orange: '#f47920'  // Naranja Institucional
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 2. TUS ESTILOS PERSONALIZADOS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/candidate.css">
+    <link rel="stylesheet" href="css/company.css">
+</head>
+<body class="bg-slate-50 font-sans text-gray-800">
+
+    <!-- =========================================
+         VISTA 1: LANDING PAGE (INICIO)
+         ========================================= -->
+    <section id="view-landing" class="view-section active min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white shadow-sm px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-poli-blue rounded text-white flex items-center justify-center font-bold text-xl shadow-sm">P</div>
+                <div>
+                    <h1 class="text-poli-blue font-bold text-lg leading-tight">Tu Mundo Laboral</h1>
+                    <p class="text-[10px] text-poli-orange font-bold tracking-widest uppercase">Politécnico Grancolombiano</p>
+                </div>
+            </div>
+            <button class="text-sm font-semibold text-poli-blue border border-poli-blue px-4 py-2 rounded-lg hover:bg-blue-50 transition">Ayuda</button>
+        </header>
+
+        <!-- Contenido Principal Landing -->
+        <main class="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+            <!-- Fondos Decorativos (Blobs) -->
+            <div class="absolute top-20 left-10 w-72 h-72 bg-orange-100 rounded-full blur-3xl opacity-50 -z-10"></div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-blue-100 rounded-full blur-3xl opacity-50 -z-10"></div>
+
+            <div class="relative z-10 max-w-5xl w-full">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-poli-blue mb-6 tracking-tight animate-fade-in-up">
+                    Conéctate, <span class="text-poli-orange">Crece</span>, Trabaja
+                </h1>
+                <p class="text-gray-600 text-lg mb-12 max-w-2xl mx-auto leading-relaxed">
+                    La plataforma oficial de empleo y prácticas. Gestiona tu hoja de vida o encuentra el mejor talento grancolombiano en un solo lugar.
+                </p>
+
+                <!-- Tarjetas de Selección de Rol -->
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Opción Candidato -->
+                    <div onclick="App.auth.login('candidate')" class="role-card candidate group">
+                        <div class="role-icon-wrapper">
+                            <i data-lucide="graduation-cap" class="w-10 h-10"></i>
+                        </div>
+                        <h2 class="role-title">Busco Empleo</h2>
+                        <p class="role-desc">Estudiantes y Egresados. <br>Gestiona tu perfil y aplica a ofertas.</p>
+                        <span class="mt-6 text-poli-blue font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">Ingresar <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+
+                    <!-- Opción Empresa -->
+                    <div onclick="App.auth.login('company')" class="role-card company group">
+                        <div class="role-icon-wrapper">
+                            <i data-lucide="building-2" class="w-10 h-10"></i>
+                        </div>
+                        <h2 class="role-title">Busco Candidatos</h2>
+                        <p class="role-desc">Empresas y Reclutadores. <br>Publica vacantes y encuentra talento.</p>
+                        <span class="mt-6 text-poli-orange font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">Ingresar <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+                </div>
+
+                <!-- Enlaces de Registro -->
+                <div class="mt-10 text-sm text-gray-500">
+                    ¿Aún no tienes cuenta? 
+                    <button onclick="App.auth.register.openModal('candidate')" class="text-poli-blue font-bold hover:underline mx-1">Regístrate como Candidato</button> o 
+                    <button onclick="App.auth.register.openModal('company')" class="text-poli-orange font-bold hover:underline mx-1">Registra tu Empresa</button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+<!-- =========================================
+         VISTA 2: LOGIN (PANTALLA INTERMEDIA)
+         ========================================= -->
+    <section id="view-login" class="view-section hidden min-h-screen flex flex-col bg-slate-50 relative overflow-hidden">
+        
+        <!-- Decoración de Fondo -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-50"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-96 h-96 bg-orange-100 rounded-full blur-3xl opacity-50"></div>
+        </div>
+
+        <div class="flex-1 flex items-center justify-center p-4 relative z-10">
+            <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border border-gray-100 animate-fade-in-up">
+                
+                <!-- Botón Volver -->
+                <button onclick="App.router.navigate('landing')" class="text-gray-400 hover:text-poli-blue mb-6 flex items-center gap-2 text-sm font-medium transition group">
+                    <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i> Volver al inicio
+                </button>
+
+                <!-- Encabezado Dinámico (Cambia según si es Empresa o Candidato) -->
+                <div class="text-center mb-8">
+                    <div id="login-icon-container" class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-poli-blue transition-colors">
+                        <i data-lucide="user" class="w-10 h-10"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-1">Bienvenido</h2>
+                    <p id="login-subtitle" class="text-gray-500 text-sm">Ingresa a tu cuenta para continuar</p>
+                </div>
+
+                <!-- Formulario -->
+                <form onsubmit="App.auth.submitLogin(event)" class="space-y-5">
+                    <!-- Input oculto para saber el rol -->
+                    <input type="hidden" id="login-role" value="">
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1.5 ml-1">Correo Electrónico</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="absolute left-3 top-3 text-gray-400 w-5 h-5"></i>
+                            <input type="email" required class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-poli-blue outline-none transition" placeholder="usuario@poligran.edu.co">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1.5 ml-1">Contraseña</label>
+                        <div class="relative">
+                            <i data-lucide="lock" class="absolute left-3 top-3 text-gray-400 w-5 h-5"></i>
+                            <input type="password" required class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-poli-blue outline-none transition" placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center gap-2 text-gray-600 cursor-pointer">
+                            <input type="checkbox" class="rounded text-poli-blue focus:ring-poli-blue"> Recordarme
+                        </label>
+                        <a href="#" class="text-poli-blue font-bold hover:underline">¿Olvidaste tu clave?</a>
+                    </div>
+
+                    <button type="submit" id="btn-login-submit" class="w-full bg-poli-blue text-white font-bold py-3 rounded-xl hover:bg-blue-900 transition shadow-lg flex items-center justify-center gap-2">
+                        Iniciar Sesión <i data-lucide="log-in" class="w-5 h-5"></i>
+                    </button>
+                </form>
+
+                <!-- Pie de tarjeta -->
+                <div class="mt-8 text-center border-t pt-6">
+                    <p class="text-gray-500 text-sm">¿No tienes cuenta aún?</p>
+                    <button onclick="App.auth.register.openModal(document.getElementById('login-role').value)" class="text-poli-orange font-bold hover:underline mt-1 block w-full">
+                        Crear una cuenta nueva
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <!-- =========================================
+         VISTA 2: DASHBOARD CANDIDATO
+         ========================================= -->
+    <section id="view-candidate" class="view-section hidden min-h-screen bg-gray-50 flex flex-col">
+        <!-- Navbar Candidato -->
+        <nav class="candidate-nav px-4 md:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="App.router.logout()">
+                <div class="w-8 h-8 bg-poli-blue rounded flex items-center justify-center text-white font-bold">P</div>
+                <span class="font-bold text-gray-700 hidden md:block">Tu Mundo Laboral</span>
+            </div>
+            
+            <div class="flex gap-2 md:gap-4 text-sm font-medium">
+                <button onclick="App.candidate.showSection('match')" id="btn-cand-match" class="nav-link active">
+                    <i data-lucide="layers" class="w-5 h-5"></i> <span class="hidden sm:inline">Ofertas</span>
+                </button>
+                <button onclick="App.candidate.showSection('applications')" id="btn-cand-applications" class="nav-link relative">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i> <span class="hidden sm:inline">Mis Postulaciones</span>
+                    <!-- Badge de notificaciones -->
+                    <span id="nav-apps-badge" class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <button onclick="App.candidate.showSection('profile')" id="btn-cand-profile" class="nav-link">
+                    <i data-lucide="user" class="w-5 h-5"></i> <span class="hidden sm:inline">Mi Perfil</span>
+                </button>
+            </div>
+
+            <button onclick="App.router.logout()" class="text-red-500 hover:bg-red-50 p-2 rounded-full transition" title="Cerrar Sesión">
+                <i data-lucide="log-out" class="w-5 h-5"></i>
+            </button>
+        </nav>
+
+        <main class="flex-1 p-4 max-w-lg mx-auto w-full flex flex-col justify-center relative">
+            
+            <!-- SUB-VISTA: MATCH (TINDER) -->
+            <div id="cand-section-match" class="w-full h-full flex flex-col justify-center fade-in">
+                <div id="job-card-container" class="match-container">
+                    <!-- Aquí JS inyecta la tarjeta -->
+                </div>
+                <div id="swipe-controls" class="swipe-controls">
+                    <button onclick="App.candidate.swipe('left')" class="btn-swipe btn-reject">
+                        <i data-lucide="x" class="w-8 h-8"></i>
+                    </button>
+                    <button onclick="App.candidate.swipe('right')" class="btn-swipe btn-apply">
+                        <i data-lucide="heart" class="w-8 h-8 fill-current"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-VISTA: PERFIL -->
+            <div id="cand-section-profile" class="w-full hidden fade-in pb-10">
+                <div class="profile-header-card">
+                    <div class="profile-avatar-container">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sebastian" class="profile-avatar">
+                        <button class="btn-edit-photo"><i data-lucide="camera" class="w-4 h-4"></i></button>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800">Sebastian Sandoval</h2>
+                    <p class="text-sm text-gray-500">Estudiante • Comunicación Social</p>
+
+                    <!-- Barra de Progreso -->
+                    <div class="progress-container">
+                        <div class="progress-labels">
+                            <span class="font-bold text-poli-blue">Progreso Hoja de Vida</span>
+                            <span class="font-bold text-poli-orange">25%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 25%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2 text-left">Completa "Perfil Laboral" para ser visible.</p>
+                    </div>
+                </div>
+
+                <!-- Lista de Secciones Editables -->
+                <div class="profile-sections-list">
+                    <div onclick="App.candidate.editSection('personal')" class="section-item section-completed">
+                        <span class="font-medium text-gray-700">1. Información Personal</span>
+                        <i data-lucide="check-circle-2" class="status-icon w-5 h-5"></i>
+                    </div>
+                    <div onclick="App.candidate.editSection('profile')" class="section-item section-urgent">
+                        <span class="section-title">2. Perfil Laboral</span>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div onclick="App.candidate.editSection('experience')" class="section-item">
+                        <span class="font-medium text-gray-600">3. Experiencia Laboral</span>
+                        <i data-lucide="chevron-right" class="text-gray-400 w-5 h-5"></i>
+                    </div>
+                    <div onclick="App.candidate.editSection('education')" class="section-item">
+                        <span class="font-medium text-gray-600">4. Formación Académica</span>
+                        <i data-lucide="chevron-right" class="text-gray-400 w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VISTA: MIS POSTULACIONES -->
+            <div id="cand-section-applications" class="w-full hidden fade-in">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 px-2">Mis Procesos</h2>
+                <div id="applications-list" class="space-y-3">
+                    <!-- JS carga la lista aquí -->
+                </div>
+            </div>
+
+        </main>
+    </section>
+
+    <!-- =========================================
+         VISTA 3: DASHBOARD EMPRESA
+         ========================================= -->
+    <section id="view-company" class="company-layout view-section hidden">
+        <!-- Sidebar -->
+        <aside class="company-sidebar hidden md:flex">
+            <div class="sidebar-header">
+                <h2 class="sidebar-brand">Portal Empresas</h2>
+                <p class="sidebar-subbrand">Gestión de Talento</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button onclick="App.company.showSection('dashboard')" id="menu-dashboard" class="sidebar-btn active">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+                </button>
+                <button onclick="App.company.showSection('create')" id="menu-create" class="sidebar-btn">
+                    <i data-lucide="plus-circle" class="w-5 h-5"></i> Crear Oferta
+                </button>
+                <button onclick="App.company.showSection('search')" id="menu-search" class="sidebar-btn">
+                    <i data-lucide="users" class="w-5 h-5"></i> Buscador
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="App.router.logout()" class="sidebar-btn text-red-300 hover:text-white">
+                    <i data-lucide="log-out" class="w-5 h-5"></i> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal Empresa -->
+        <main class="company-main">
+            <!-- Header Empresa -->
+            <header class="company-header">
+                <!-- Botón menú móvil (visible solo en small screens) -->
+                <button class="md:hidden mr-auto text-gray-600"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                
+                <div class="user-profile-summary">
+                    <div class="company-info">
+                        <p class="text-sm font-bold text-gray-800">Recursos Humanos S.A.S</p>
+                        <p class="text-xs text-gray-500">Plan Premium</p>
+                    </div>
+                    <div class="company-avatar">R</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                
+                <!-- SECCIÓN: DASHBOARD (RESUMEN) -->
+                <div id="comp-section-dashboard" class="fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Resumen de Actividad</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card blue">
+                            <p class="stat-label">Ofertas Activas</p>
+                            <p class="stat-value">8</p>
+                        </div>
+                        <div class="stat-card orange">
+                            <p class="stat-label">Nuevos Postulantes</p>
+                            <p class="stat-value">24</p>
+                        </div>
+                        <div class="stat-card green">
+                            <p class="stat-label">Procesos Cerrados</p>
+                            <p class="stat-value">12</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="font-bold text-gray-700">Ofertas Recientes</h3>
+                            <button onclick="App.company.showSection('create')" class="btn-primary text-xs py-2 px-3">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Nueva
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="offers-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cargo</th>
+                                        <th>Salario</th>
+                                        <th>Vence</th>
+                                        <th>Estado</th>
+                                        <th class="text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jobs-table-body">
+                                    <!-- JS Loads Here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN: CREAR OFERTA -->
+                <div id="comp-section-create" class="hidden fade-in max-w-4xl mx-auto">
+                    <button onclick="App.company.showSection('dashboard')" class="text-gray-500 hover:text-poli-blue mb-4 flex items-center gap-1 text-sm font-semibold">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver al Dashboard
+                    </button>
+                    
+                    <div class="card p-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Publicar Nueva Oferta</h2>
+                        <form onsubmit="App.company.submitOffer(event)">
+                            <h4 class="form-section-title">1. Datos del Cargo</h4>
+                            <div class="form-grid-2 mb-6">
+                                <div class="col-span-2 md:col-span-1">
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Nombre de la oferta</label>
+                                    <input type="text" class="form-input" required placeholder="Ej: Analista de Marketing">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Cargo Equivalente</label>
+                                    <select class="form-input bg-white"><option>Analista</option><option>Coordinador</option></select>
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Descripción del Puesto</label>
+                                    <textarea class="form-input h-32" placeholder="Responsabilidades, funciones..."></textarea>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section-title">2. Condiciones</h4>
+                            <div class="form-grid-2 mb-8">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Salario</label>
+                                    <select class="form-input bg-white"><option>$2M - $3M</option><option>$3M - $4M</option></select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Experiencia Mínima</label>
+                                    <select class="form-input bg-white"><option>1 año</option><option>2 años</option></select>
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Ubicación</label>
+                                    <input type="text" class="form-input" placeholder="Ciudad o Remoto">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary w-full md:w-auto">Publicar Oferta</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN: BUSCADOR DE TALENTOS -->
+                <div id="comp-section-search" class="hidden fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Buscador de Talentos</h2>
+                    
+                    <div class="search-box">
+                        <div class="search-filters">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">Palabra Clave</label>
+                                <input type="text" class="form-input" placeholder="Ej: Desarrollador, Inglés..." onkeyup="App.company.handleSearch()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">Ubicación</label>
+                                <select class="form-input bg-white" onchange="App.company.handleSearch()">
+                                    <option>Todo el país</option>
+                                    <option>Bogotá</option>
+                                    <option>Medellín</option>
+                                </select>
+                            </div>
+                            <button onclick="App.company.handleSearch()" class="btn-secondary h-[42px] mb-[1px]">Buscar</button>
+                        </div>
+                    </div>
+
+                    <div id="candidate-list-container" class="space-y-4">
+                        <!-- JS Loads Here -->
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </section>
+
+    <!-- 3. SCRIPTS DE LÓGICA (EL ORDEN IMPORTA) -->
+    
+    <!-- Core -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Auth -->
+    <script src="js/auth/login.js"></script>
+    <script src="js/auth/register.js"></script>
+    
+    <!-- Candidate Logic -->
+    <script src="js/candidate/match.js"></script>
+    <script src="js/candidate/profile.js"></script>
+    <script src="js/candidate/dashboard.js"></script>
+    
+    <!-- Company Logic -->
+    <script src="js/company/offer.js"></script>
+    <script src="js/company/search.js"></script>
+    <script src="js/company/dashboard.js"></script>
+
+</body>
+</html>

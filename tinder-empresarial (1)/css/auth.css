@@ -1,0 +1,232 @@
+/* =========================================
+   ESTILOS DE AUTENTICACIÓN (LOGIN / REGISTRO)
+   ========================================= */
+
+/* Contenedor Principal Centrado */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoración de Fondo (Blobs) */
+.auth-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    z-index: 0;
+}
+
+.blob-blue {
+    background-color: var(--poli-blue);
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    right: -50px;
+}
+
+.blob-orange {
+    background-color: var(--poli-orange);
+    width: 250px;
+    height: 250px;
+    bottom: -50px;
+    left: -50px;
+}
+
+/* =========================================
+   TARJETAS DE SELECCIÓN DE ROL (LANDING)
+   ========================================= */
+.role-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    border-bottom: 6px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.role-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilos específicos Candidato */
+.role-card.candidate {
+    border-color: var(--poli-blue);
+}
+
+.role-card.candidate .role-icon-wrapper {
+    background-color: #e0f2fe; /* Azul claro suave */
+    color: var(--poli-blue);
+}
+
+.role-card.candidate:hover .role-icon-wrapper {
+    background-color: #bae6fd;
+}
+
+/* Estilos específicos Empresa */
+.role-card.company {
+    border-color: var(--poli-orange);
+}
+
+.role-card.company .role-icon-wrapper {
+    background-color: #ffedd5; /* Naranja claro suave */
+    color: var(--poli-orange);
+}
+
+.role-card.company:hover .role-icon-wrapper {
+    background-color: #fed7aa;
+}
+
+/* Icono dentro de la tarjeta */
+.role-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: background-color 0.3s;
+}
+
+/* Títulos y Textos */
+.role-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.role-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   FORMULARIO DE LOGIN / REGISTRO
+   ========================================= */
+.auth-form-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    z-index: 10;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-logo {
+    width: 60px;
+    height: 60px;
+    background-color: var(--poli-blue);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 1rem auto;
+}
+
+/* Inputs Específicos */
+.input-group {
+    margin-bottom: 1.25rem;
+}
+
+.input-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: var(--poli-blue);
+    box-shadow: 0 0 0 3px rgba(0, 47, 95, 0.15);
+}
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 1.5rem;
+}
+
+.forgot-password a {
+    color: var(--poli-blue);
+    font-size: 0.875rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+/* Botón de Submit Ancho Completo */
+.btn-auth {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.auth-footer a {
+    color: var(--poli-blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Animación de entrada para el formulario */
+.slide-up {
+    animation: slideUpFade 0.5s ease-out forwards;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
